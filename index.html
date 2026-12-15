@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agus Kurniawan</title>
+<meta name="description" content="Halaman pribadi Agus Kurniawan. Front End Developer dan IT Support di Tangerang Selatan.">
+<style>
+:root{
+  --ink:#14231f;
+  --pine:#0e4d3f;
+  --mint:#cfe8dc;
+  --paper:#f7f3ea;
+  --coral:#e4572e;
+  --gold:#e9b44c;
+  --line:#14231f22;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;
+  line-height:1.65;
+}
+a{color:var(--pine);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{
+  background:
+    radial-gradient(circle at 88% 12%, #e9b44c55 0 90px, transparent 91px),
+    linear-gradient(135deg,#0e4d3f 0%,#123f36 58%,#0a2e28 100%);
+  color:#fdfaf2;
+  padding:72px 0 64px;
+  position:relative;
+  overflow:hidden;
+}
+header::after{
+  content:"";
+  position:absolute;inset:auto -60px -120px auto;
+  width:340px;height:340px;border:2px solid #ffffff2e;border-radius:50%;
+  box-shadow:0 0 0 42px #ffffff0d,0 0 0 92px #ffffff08;
+}
+.kota{
+  font-family:Verdana,Geneva,sans-serif;
+  font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);
+  margin:0 0 18px;
+}
+h1{
+  font-size:clamp(2.6rem,7vw,5rem);
+  line-height:1.02;margin:0 0 20px;font-weight:700;max-width:12ch;
+}
+.peran{font-size:clamp(1.15rem,2.6vw,1.5rem);max-width:34ch;margin:0 0 28px;color:#f2ead8}
+.tautan{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
+.tautan a{
+  font-family:Verdana,Geneva,sans-serif;font-size:.92rem;
+  color:#fdfaf2;text-decoration:none;
+  border:1.5px solid #fdfaf288;border-radius:999px;padding:9px 18px;
+  transition:background .2s ease,color .2s ease;
+}
+.tautan a:hover{background:#fdfaf2;color:var(--pine)}
+section{padding:56px 0 8px}
+h2{
+  font-size:clamp(1.7rem,4vw,2.4rem);margin:0 0 8px;color:var(--pine);
+}
+.sub{margin:0 0 28px;max-width:62ch;color:#3d4a45}
+.keahlian{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0 0 12px;list-style:none}
+.keahlian li{
+  font-family:Verdana,Geneva,sans-serif;font-size:.95rem;
+  background:var(--mint);border:1.5px solid var(--pine);
+  border-radius:999px;padding:8px 16px;
+}
+.proyek{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.kartu{
+  background:#fffdf7;border:1.5px solid var(--ink);border-radius:18px;
+  padding:26px;box-shadow:6px 6px 0 var(--gold);
+  display:flex;flex-direction:column;gap:10px;
+}
+.kartu:nth-child(2){box-shadow:6px 6px 0 var(--mint)}
+.kartu:nth-child(3){box-shadow:6px 6px 0 #f3c6b3}
+.kartu h3{margin:0;font-size:1.35rem;color:var(--pine)}
+.kartu p{margin:0;color:#3d4a45;flex:1}
+.kartu a{font-family:Verdana,Geneva,sans-serif;font-size:.92rem;font-weight:700}
+.tentang{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}
+.fakta{background:var(--pine);color:#fdfaf2;border-radius:18px;padding:28px}
+.fakta h3{margin:0 0 14px;font-size:1.25rem}
+.fakta ul{margin:0;padding-left:20px}
+.fakta li{margin-bottom:8px}
+footer{
+  margin-top:64px;padding:36px 0 48px;border-top:1.5px solid var(--line);
+  font-family:Verdana,Geneva,sans-serif;font-size:.92rem;color:#3d4a45;
+}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+@media (max-width:720px){
+  header{padding:52px 0 48px}
+  .tentang{grid-template-columns:1fr}
+  section{padding-top:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .tautan a{transition:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kota">Tangerang Selatan, Indonesia</p>
+    <h1>Agus Kurniawan</h1>
+    <p class="peran">Front End Developer dan IT Support yang senang membangun halaman web yang rapi dan membantu perangkat kembali bekerja.</p>
+    <nav class="tautan" aria-label="Tautan profil">
+      <a href="https://github.com/aguse22e">GitHub</a>
+      <a href="https://www.linkedin.com/in/agus-kurniawan-948646149">LinkedIn</a>
+      <a href="tel:+6281319155058">Telepon 081319155058</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section aria-labelledby="keahlian">
+    <h2 id="keahlian">Keahlian</h2>
+    <p class="sub">Teknologi dan pekerjaan teknis yang saya gunakan dan pelajari dalam keseharian.</p>
+    <ul class="keahlian">
+      <li>PHP</li>
+      <li>MySQL</li>
+      <li>JavaScript</li>
+      <li>HTML dan CSS</li>
+      <li>Laravel</li>
+      <li>Pengaturan jaringan</li>
+      <li>Perbaikan perangkat keras</li>
+      <li>Perbaikan perangkat lunak</li>
+    </ul>
+  </section>
+  <section aria-labelledby="proyek">
+    <h2 id="proyek">Proyek publik</h2>
+    <p class="sub">Beberapa karya terbuka yang bisa dilihat dan dipelajari siapa saja.</p>
+    <div class="proyek">
+      <article class="kartu">
+        <h3>Pay with Any Token</h3>
+        <p>Demo pembayaran Solana Pay dengan nilai rupiah dan penyelesaian USDC melalui Jupiter memakai data langsung CoinGecko.</p>
+        <a href="https://aguse22e.github.io/Pay_with_any_token/">Buka demo</a>
+        <a href="https://github.com/aguse22e/Pay_with_any_token">Lihat kode</a>
+      </article>
+      <article class="kartu">
+        <h3>CMC Market Pulse</h3>
+        <p>Visualisasi data pasar kripto yang dibangun untuk ajang DoraHacks Build with CMC.</p>
+        <a href="https://aguse22e.github.io/cmc-market-pulse/">Buka demo</a>
+      </article>
+      <article class="kartu">
+        <h3>Agusto Acc</h3>
+        <p>Aplikasi akuntansi berbasis Laravel dengan autentikasi dan otorisasi peran pengguna.</p>
+        <a href="https://github.com/aguse22e/Agusto_acc">Lihat kode</a>
+      </article>
+    </div>
+  </section>
+  <section aria-labelledby="tentang">
+    <div class="tentang">
+      <div>
+        <h2 id="tentang">Tentang saya</h2>
+        <p class="sub">Saya tinggal di Tangerang Selatan dan berasal dari Aceh. Pengalaman saya membentang dari dukungan teknis lapangan, instalasi perangkat BTS, sampai pengembangan web. Saat ini saya juga belajar mandiri menuju sertifikasi data center dan senang menjelajahi tempat baru bersama keluarga.</p>
+        <p class="sub">Halaman ini adalah ruang pribadi untuk berbagi profil, karya terbuka, dan perjalanan belajar saya.</p>
+      </div>
+      <aside class="fakta">
+        <h3>Ringkas</h3>
+        <ul>
+          <li>Domisili Tangerang Selatan</li>
+          <li>Fokus web dan dukungan teknis</li>
+          <li>Belajar data center secara mandiri</li>
+          <li>Terbuka untuk berkenalan dan bertukar ilmu</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Agus Kurniawan</span>
+    <span><a href="https://github.com/aguse22e">GitHub</a> dan <a href="https://www.linkedin.com/in/agus-kurniawan-948646149">LinkedIn</a></span>
+    <span>Telepon <a href="tel:+6281319155058">081319155058</a></span>
+  </div>
+</footer>
+</body>
+</html>
