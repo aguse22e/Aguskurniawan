@@ -7,117 +7,248 @@
 <meta name="description" content="Halaman pribadi Agus Kurniawan. Front End Developer dan IT Support di Tangerang Selatan.">
 <style>
 :root{
-  --ink:#14231f;
+  --ink:#12211c;
   --pine:#0e4d3f;
+  --pine2:#08332a;
   --mint:#cfe8dc;
   --paper:#f7f3ea;
+  --cream:#fffdf7;
   --coral:#e4572e;
   --gold:#e9b44c;
-  --line:#14231f22;
+  --muted:#46554f;
+  --line:#12211c22;
+  --shadow:0 24px 60px #12211c26;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:Georgia,"Times New Roman",serif;
-  line-height:1.65;
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Verdana,sans-serif;
+  line-height:1.65;overflow-x:hidden;
 }
+::selection{background:var(--gold);color:var(--ink)}
 a{color:var(--pine);text-underline-offset:3px}
-a:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-header{
-  background:
-    radial-gradient(circle at 88% 12%, #e9b44c55 0 90px, transparent 91px),
-    linear-gradient(135deg,#0e4d3f 0%,#123f36 58%,#0a2e28 100%);
-  color:#fdfaf2;
-  padding:72px 0 64px;
-  position:relative;
-  overflow:hidden;
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.progress{
+  position:fixed;inset:0 auto auto 0;height:4px;width:0;z-index:60;
+  background:linear-gradient(90deg,var(--gold),var(--coral),var(--pine));
 }
-header::after{
-  content:"";
-  position:absolute;inset:auto -60px -120px auto;
-  width:340px;height:340px;border:2px solid #ffffff2e;border-radius:50%;
-  box-shadow:0 0 0 42px #ffffff0d,0 0 0 92px #ffffff08;
+nav.atas{
+  position:fixed;inset:14px 0 auto;z-index:50;pointer-events:none;
+}
+nav.atas .bar{
+  pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:10px 18px;border:1px solid #ffffff59;border-radius:999px;
+  background:#f7f3ead9;backdrop-filter:blur(14px);box-shadow:0 12px 34px #12211c1f;
+}
+.merek{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1.05rem;color:var(--pine);text-decoration:none;white-space:nowrap}
+.menu{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.menu a{
+  color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:600;
+  padding:7px 13px;border-radius:999px;transition:background .2s ease,color .2s ease;
+}
+.menu a:hover{background:var(--pine);color:#fdfaf2}
+header{
+  position:relative;overflow:hidden;color:#fdfaf2;
+  padding:148px 0 92px;
+  background:
+    radial-gradient(circle at 86% 8%,#e9b44c59 0 110px,transparent 111px),
+    radial-gradient(circle at 8% 92%,#e4572e40 0 150px,transparent 151px),
+    linear-gradient(140deg,#0e4d3f 0%,#123f36 55%,#07271f 100%);
+}
+header::before{
+  content:"";position:absolute;inset:0;opacity:.16;
+  background:
+    linear-gradient(#ffffff2e 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff2e 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(circle at 70% 30%,#000 0,transparent 72%);
+}
+.glow{
+  position:absolute;width:520px;height:520px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#e9b44c38,transparent 65%);
+  transform:translate(-50%,-50%);transition:opacity .3s ease;opacity:0;
+}
+header:hover .glow{opacity:1}
+.profil{
+  position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) auto;
+  gap:56px;align-items:center;
 }
 .kota{
-  font-family:Verdana,Geneva,sans-serif;
-  font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);
-  margin:0 0 18px;
+  display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;
+  font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);
+  border:1px solid #cfe8dc66;border-radius:999px;padding:7px 15px;background:#ffffff14;
 }
+.kota::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);animation:denyut 2.2s ease-in-out infinite}
+@keyframes denyut{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.55);opacity:.55}}
 h1{
-  font-size:clamp(2.6rem,7vw,5rem);
-  line-height:1.02;margin:0 0 20px;font-weight:700;max-width:12ch;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(2.9rem,7.5vw,5.4rem);line-height:1.01;margin:0 0 22px;max-width:11ch;
 }
-.peran{font-size:clamp(1.15rem,2.6vw,1.5rem);max-width:34ch;margin:0 0 28px;color:#f2ead8}
-.tautan{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
+h1 .aksen{
+  background:linear-gradient(92deg,var(--gold),#f3c6b3 55%,var(--mint));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.peran{font-size:clamp(1.12rem,2.5vw,1.42rem);max-width:36ch;margin:0 0 32px;color:#f2ead8}
+.tautan{display:flex;flex-wrap:wrap;gap:12px}
 .tautan a{
-  font-family:Verdana,Geneva,sans-serif;font-size:.92rem;
-  color:#fdfaf2;text-decoration:none;
-  border:1.5px solid #fdfaf288;border-radius:999px;padding:9px 18px;
-  transition:background .2s ease,color .2s ease;
+  font-size:.95rem;font-weight:700;color:#fdfaf2;text-decoration:none;
+  border:1.5px solid #fdfaf288;border-radius:999px;padding:11px 21px;
+  transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease;
 }
-.tautan a:hover{background:#fdfaf2;color:var(--pine)}
-section{padding:56px 0 8px}
+.tautan a.utama{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.tautan a:hover{transform:translateY(-3px);background:#fdfaf2;color:var(--pine);border-color:#fdfaf2}
+.bingkai{position:relative;justify-self:center}
+.bingkai::before{
+  content:"";position:absolute;inset:-16px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--gold),transparent 28%,var(--mint) 52%,transparent 76%,var(--coral));
+  animation:putar 14s linear infinite;opacity:.9;
+}
+.bingkai::after{
+  content:"";position:absolute;inset:-42px;border:1.5px dashed #fdfaf255;border-radius:50%;
+  animation:putar 40s linear infinite reverse;
+}
+@keyframes putar{to{transform:rotate(360deg)}}
+.foto{
+  position:relative;display:block;width:min(300px,68vw);height:auto;aspect-ratio:1;
+  border-radius:50%;object-fit:cover;border:6px solid #fdfaf2;box-shadow:var(--shadow);
+}
+.lencana{
+  position:absolute;z-index:2;background:#fdfaf2;color:var(--pine);font-weight:700;font-size:.86rem;
+  border-radius:999px;padding:8px 15px;box-shadow:0 14px 30px #00000033;white-space:nowrap;
+  animation:melayang 5s ease-in-out infinite;
+}
+.lencana.satu{left:-58px;top:34px}
+.lencana.dua{right:-46px;bottom:40px;animation-delay:1.4s}
+@keyframes melayang{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.gulir{
+  position:relative;z-index:1;margin:64px 0 0;color:var(--mint);font-size:.9rem;font-weight:600;
+  display:flex;align-items:center;gap:12px;
+}
+.gulir::after{content:"";width:54px;height:1.5px;background:linear-gradient(90deg,var(--gold),transparent)}
+main{position:relative}
+section{padding:76px 0 10px;scroll-margin-top:96px}
 h2{
-  font-size:clamp(1.7rem,4vw,2.4rem);margin:0 0 8px;color:var(--pine);
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(1.9rem,4.4vw,2.7rem);line-height:1.12;margin:0 0 10px;color:var(--pine);
 }
-.sub{margin:0 0 28px;max-width:62ch;color:#3d4a45}
-.keahlian{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0 0 12px;list-style:none}
+.sub{margin:0 0 30px;max-width:64ch;color:var(--muted);font-size:1.05rem}
+.keahlian{display:flex;flex-wrap:wrap;gap:11px;padding:0;margin:0;list-style:none}
 .keahlian li{
-  font-family:Verdana,Geneva,sans-serif;font-size:.95rem;
-  background:var(--mint);border:1.5px solid var(--pine);
-  border-radius:999px;padding:8px 16px;
+  font-size:.96rem;font-weight:650;background:var(--cream);border:1.5px solid var(--pine);
+  border-radius:999px;padding:9px 18px;cursor:default;
+  transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease;
 }
-.proyek{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.keahlian li:hover{transform:translateY(-4px) rotate(-1deg);background:var(--pine);color:#fdfaf2;box-shadow:0 14px 26px #0e4d3f33}
+.saring{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.saring button{
+  font:inherit;font-weight:700;font-size:.93rem;cursor:pointer;color:var(--pine);
+  background:transparent;border:1.5px solid var(--pine);border-radius:999px;padding:8px 18px;
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.saring button:hover{transform:translateY(-2px)}
+.saring button.aktif{background:var(--pine);color:#fdfaf2}
+.proyek{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
 .kartu{
-  background:#fffdf7;border:1.5px solid var(--ink);border-radius:18px;
-  padding:26px;box-shadow:6px 6px 0 var(--gold);
-  display:flex;flex-direction:column;gap:10px;
+  position:relative;overflow:hidden;background:var(--cream);border:1.5px solid var(--ink);
+  border-radius:22px;padding:30px;box-shadow:7px 7px 0 var(--gold);
+  display:flex;flex-direction:column;gap:12px;transform-style:preserve-3d;will-change:transform;
+  transition:box-shadow .25s ease,opacity .3s ease;
 }
-.kartu:nth-child(2){box-shadow:6px 6px 0 var(--mint)}
-.kartu:nth-child(3){box-shadow:6px 6px 0 #f3c6b3}
-.kartu h3{margin:0;font-size:1.35rem;color:var(--pine)}
-.kartu p{margin:0;color:#3d4a45;flex:1}
-.kartu a{font-family:Verdana,Geneva,sans-serif;font-size:.92rem;font-weight:700}
-.tentang{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}
-.fakta{background:var(--pine);color:#fdfaf2;border-radius:18px;padding:28px}
-.fakta h3{margin:0 0 14px;font-size:1.25rem}
-.fakta ul{margin:0;padding-left:20px}
-.fakta li{margin-bottom:8px}
-footer{
-  margin-top:64px;padding:36px 0 48px;border-top:1.5px solid var(--line);
-  font-family:Verdana,Geneva,sans-serif;font-size:.92rem;color:#3d4a45;
+.kartu::before{
+  content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s ease;pointer-events:none;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#e9b44c33,transparent 55%);
 }
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.kartu:hover::before{opacity:1}
+.kartu:nth-child(2){box-shadow:7px 7px 0 var(--mint)}
+.kartu:nth-child(3){box-shadow:7px 7px 0 #f3c6b3}
+.kartu.sembunyi{display:none}
+.kartu .jenis{
+  align-self:flex-start;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--coral);border:1.5px solid #e4572e66;border-radius:999px;padding:4px 12px;
+}
+.kartu h3{font-family:Georgia,"Times New Roman",serif;margin:0;font-size:1.5rem;color:var(--pine)}
+.kartu p{margin:0;color:var(--muted);flex:1}
+.kartu .aksi{display:flex;flex-wrap:wrap;gap:16px}
+.kartu a{font-size:.94rem;font-weight:800;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
+.kartu a:hover{color:var(--coral);border-color:var(--coral)}
+.tentang{display:grid;grid-template-columns:1.2fr .8fr;gap:38px;align-items:start}
+.fakta{
+  position:relative;overflow:hidden;background:linear-gradient(150deg,var(--pine),var(--pine2));
+  color:#fdfaf2;border-radius:22px;padding:32px;box-shadow:var(--shadow);
+}
+.fakta::after{
+  content:"";position:absolute;width:220px;height:220px;border:2px solid #ffffff26;border-radius:50%;
+  inset:auto -90px -110px auto;box-shadow:0 0 0 34px #ffffff0d;
+}
+.fakta h3{font-family:Georgia,"Times New Roman",serif;margin:0 0 16px;font-size:1.4rem}
+.fakta ul{position:relative;z-index:1;margin:0;padding:0;list-style:none}
+.fakta li{padding:10px 0;border-top:1px solid #ffffff2e;display:flex;gap:11px;align-items:baseline}
+.fakta li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);transform:translateY(-2px)}
+.muncul{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.muncul.tampak{opacity:1;transform:none}
+footer{margin-top:84px;padding:38px 0 52px;border-top:1.5px solid var(--line);font-size:.94rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 34px;justify-content:space-between;align-items:center}
+footer .nama{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:var(--pine);font-size:1.08rem}
+@media (max-width:860px){
+  .profil{grid-template-columns:1fr;gap:64px}
+  .bingkai{order:-1;margin-top:8px}
+  .lencana.satu{left:-8px}
+  .lencana.dua{right:-8px}
+}
 @media (max-width:720px){
-  header{padding:52px 0 48px}
+  header{padding:128px 0 72px}
+  section{padding-top:58px}
   .tentang{grid-template-columns:1fr}
-  section{padding-top:44px}
+  .menu a{padding:6px 9px;font-size:.88rem}
+  .merek{font-size:.98rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .tautan a{transition:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .muncul{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
-<header>
+<div class="progress" id="progress"></div>
+<nav class="atas" aria-label="Navigasi utama">
   <div class="wrap">
-    <p class="kota">Tangerang Selatan, Indonesia</p>
-    <h1>Agus Kurniawan</h1>
-    <p class="peran">Front End Developer dan IT Support yang senang membangun halaman web yang rapi dan membantu perangkat kembali bekerja.</p>
-    <nav class="tautan" aria-label="Tautan profil">
-      <a href="https://github.com/aguse22e">GitHub</a>
-      <a href="https://www.linkedin.com/in/agus-kurniawan-948646149">LinkedIn</a>
-      <a href="tel:+6281319155058">Telepon 081319155058</a>
-    </nav>
+    <div class="bar">
+      <a class="merek" href="#atas">Agus Kurniawan</a>
+      <div class="menu">
+        <a href="#keahlian">Keahlian</a>
+        <a href="#proyek">Proyek</a>
+        <a href="#tentang">Tentang</a>
+      </div>
+    </div>
+  </div>
+</nav>
+<header id="atas">
+  <div class="glow" id="glow"></div>
+  <div class="wrap profil">
+    <div>
+      <p class="kota">Tangerang Selatan, Indonesia</p>
+      <h1>Halo, saya <span class="aksen">Agus Kurniawan</span></h1>
+      <p class="peran">Front End Developer dan IT Support yang senang membangun halaman web yang rapi dan membantu perangkat kembali bekerja.</p>
+      <div class="tautan">
+        <a class="utama" href="#proyek">Lihat proyek</a>
+        <a href="https://github.com/aguse22e">GitHub</a>
+        <a href="https://www.linkedin.com/in/agus-kurniawan-948646149">LinkedIn</a>
+        <a href="tel:+6281319155058">Telepon 081319155058</a>
+      </div>
+      <p class="gulir">Gulir untuk melihat karya dan perjalanan belajar saya</p>
+    </div>
+    <div class="bingkai">
+      <img class="foto" src="foto-profil.svg" alt="Foto Agus Kurniawan" width="150" height="150">
+      <span class="lencana satu">Halaman web rapi</span>
+      <span class="lencana dua">Perangkat kembali bekerja</span>
+    </div>
   </div>
 </header>
 <main class="wrap">
-  <section aria-labelledby="keahlian">
+  <section aria-labelledby="keahlian" class="muncul">
     <h2 id="keahlian">Keahlian</h2>
     <p class="sub">Teknologi dan pekerjaan teknis yang saya gunakan dan pelajari dalam keseharian.</p>
     <ul class="keahlian">
@@ -131,29 +262,44 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
       <li>Perbaikan perangkat lunak</li>
     </ul>
   </section>
-  <section aria-labelledby="proyek">
+  <section aria-labelledby="proyek" class="muncul">
     <h2 id="proyek">Proyek publik</h2>
-    <p class="sub">Beberapa karya terbuka yang bisa dilihat dan dipelajari siapa saja.</p>
+    <p class="sub">Beberapa karya terbuka yang bisa dilihat dan dipelajari siapa saja. Pilih saringannya untuk menjelajah.</p>
+    <div class="saring" role="group" aria-label="Saring proyek">
+      <button type="button" class="aktif" data-saring="semua">Semua</button>
+      <button type="button" data-saring="web">Web</button>
+      <button type="button" data-saring="data">Data</button>
+      <button type="button" data-saring="akuntansi">Akuntansi</button>
+    </div>
     <div class="proyek">
-      <article class="kartu">
+      <article class="kartu" data-jenis="web data">
+        <span class="jenis">Web dan data</span>
         <h3>Pay with Any Token</h3>
         <p>Demo pembayaran Solana Pay dengan nilai rupiah dan penyelesaian USDC melalui Jupiter memakai data langsung CoinGecko.</p>
-        <a href="https://aguse22e.github.io/Pay_with_any_token/">Buka demo</a>
-        <a href="https://github.com/aguse22e/Pay_with_any_token">Lihat kode</a>
+        <div class="aksi">
+          <a href="https://aguse22e.github.io/Pay_with_any_token/">Buka demo</a>
+          <a href="https://github.com/aguse22e/Pay_with_any_token">Lihat kode</a>
+        </div>
       </article>
-      <article class="kartu">
+      <article class="kartu" data-jenis="web data">
+        <span class="jenis">Visual data</span>
         <h3>CMC Market Pulse</h3>
         <p>Visualisasi data pasar kripto yang dibangun untuk ajang DoraHacks Build with CMC.</p>
-        <a href="https://aguse22e.github.io/cmc-market-pulse/">Buka demo</a>
+        <div class="aksi">
+          <a href="https://aguse22e.github.io/cmc-market-pulse/">Buka demo</a>
+        </div>
       </article>
-      <article class="kartu">
+      <article class="kartu" data-jenis="web akuntansi">
+        <span class="jenis">Aplikasi web</span>
         <h3>Agusto Acc</h3>
         <p>Aplikasi akuntansi berbasis Laravel dengan autentikasi dan otorisasi peran pengguna.</p>
-        <a href="https://github.com/aguse22e/Agusto_acc">Lihat kode</a>
+        <div class="aksi">
+          <a href="https://github.com/aguse22e/Agusto_acc">Lihat kode</a>
+        </div>
       </article>
     </div>
   </section>
-  <section aria-labelledby="tentang">
+  <section aria-labelledby="tentang" class="muncul">
     <div class="tentang">
       <div>
         <h2 id="tentang">Tentang saya</h2>
@@ -174,10 +320,65 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 </main>
 <footer>
   <div class="wrap">
-    <span>Agus Kurniawan</span>
+    <span class="nama">Agus Kurniawan</span>
     <span><a href="https://github.com/aguse22e">GitHub</a> dan <a href="https://www.linkedin.com/in/agus-kurniawan-948646149">LinkedIn</a></span>
     <span>Telepon <a href="tel:+6281319155058">081319155058</a></span>
   </div>
 </footer>
+<script>
+(function(){
+  var progress=document.getElementById("progress");
+  function gulir(){
+    var tinggi=document.documentElement.scrollHeight-innerHeight;
+    progress.style.width=(tinggi>0?(scrollY/tinggi*100):0)+"%";
+  }
+  addEventListener("scroll",gulir,{passive:true});
+  gulir();
+
+  var header=document.querySelector("header");
+  var glow=document.getElementById("glow");
+  header.addEventListener("pointermove",function(e){
+    var r=header.getBoundingClientRect();
+    glow.style.left=(e.clientX-r.left)+"px";
+    glow.style.top=(e.clientY-r.top)+"px";
+  });
+
+  var pengamat=new IntersectionObserver(function(entri){
+    entri.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add("tampak");pengamat.unobserve(e.target);}
+    });
+  },{threshold:.12});
+  document.querySelectorAll(".muncul").forEach(function(el){pengamat.observe(el);});
+
+  var tombol=document.querySelectorAll(".saring button");
+  var kartu=document.querySelectorAll(".kartu");
+  tombol.forEach(function(b){
+    b.addEventListener("click",function(){
+      tombol.forEach(function(x){x.classList.remove("aktif");});
+      b.classList.add("aktif");
+      var pilihan=b.getAttribute("data-saring");
+      kartu.forEach(function(k){
+        var cocok=pilihan==="semua"||k.getAttribute("data-jenis").split(" ").indexOf(pilihan)>-1;
+        k.classList.toggle("sembunyi",!cocok);
+      });
+    });
+  });
+
+  var tenang=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!tenang){
+    kartu.forEach(function(k){
+      k.addEventListener("pointermove",function(e){
+        var r=k.getBoundingClientRect();
+        var x=(e.clientX-r.left)/r.width;
+        var y=(e.clientY-r.top)/r.height;
+        k.style.setProperty("--mx",(x*100)+"%");
+        k.style.setProperty("--my",(y*100)+"%");
+        k.style.transform="perspective(900px) rotateX("+((.5-y)*6)+"deg) rotateY("+((x-.5)*6)+"deg) translateY(-4px)";
+      });
+      k.addEventListener("pointerleave",function(){k.style.transform="";});
+    });
+  }
+})();
+</script>
 </body>
 </html>
