@@ -189,6 +189,29 @@ h2{
 footer{margin-top:84px;padding:38px 0 52px;border-top:1.5px solid var(--line);font-size:.94rem;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 34px;justify-content:space-between;align-items:center}
 footer .nama{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:var(--pine);font-size:1.08rem}
+.ikon{width:1.05em;height:1.05em;flex:none;vertical-align:-.18em}
+.menu a,.tautan a,.saring button{display:inline-flex;align-items:center;gap:7px}
+.merek{display:inline-flex;align-items:center;gap:9px}
+.merek .ikon{width:26px;height:26px;padding:5px;border-radius:9px;color:#fdfaf2;background:linear-gradient(135deg,var(--pine),#1b7a63 55%,var(--gold))}
+.tautan a.utama{background:linear-gradient(120deg,var(--gold),#f0c978 55%,#f3c6b3);border-color:transparent}
+.kota{background:linear-gradient(120deg,#ffffff1f,#cfe8dc26)}
+.lencana{background:linear-gradient(120deg,#fdfaf2,#f3ead2)}
+h2{display:flex;align-items:center;gap:13px}
+h2 .ikon{width:42px;height:42px;padding:10px;border-radius:14px;color:#fdfaf2;background:linear-gradient(135deg,var(--pine),#1b7a63 55%,var(--gold));box-shadow:0 12px 24px #0e4d3f2b}
+h2::after{content:"";flex:1;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--gold),#f3c6b3,transparent)}
+.keahlian li{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(120deg,var(--cream),#f3ead2)}
+.keahlian li .ikon{color:var(--coral)}
+.keahlian li:hover{background:linear-gradient(120deg,var(--pine),#1b7a63)}
+.keahlian li:hover .ikon{color:var(--gold)}
+.saring button.aktif{background:linear-gradient(120deg,var(--pine),#1b7a63);border-color:transparent}
+.kartu::after{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--pine),#1b7a63,var(--gold),var(--coral))}
+.kartu .jenis{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(120deg,#fdfaf2,#fbe9df)}
+.kartu .aksi a{display:inline-flex;align-items:center;gap:6px}
+.fakta{background:linear-gradient(150deg,#11614e,var(--pine) 45%,var(--pine2));}
+.fakta li{align-items:center}
+.fakta li::before{display:none}
+.fakta li .ikon{color:var(--gold)}
+footer{background:linear-gradient(180deg,transparent,#efe6d3)}
 @media (max-width:860px){
   .profil{grid-template-columns:1fr;gap:64px}
   .bingkai{order:-1;margin-top:8px}
@@ -214,11 +237,11 @@ footer .nama{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:v
 <nav class="atas" aria-label="Navigasi utama">
   <div class="wrap">
     <div class="bar">
-      <a class="merek" href="#atas">Agus Kurniawan</a>
+      <a class="merek" href="#atas"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg>Agus Kurniawan</a>
       <div class="menu">
-        <a href="#keahlian">Keahlian</a>
-        <a href="#proyek">Proyek</a>
-        <a href="#tentang">Tentang</a>
+        <a href="#keahlian"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>Keahlian</a>
+        <a href="#proyek"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Proyek</a>
+        <a href="#tentang"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>Tentang</a>
       </div>
     </div>
   </div>
@@ -227,14 +250,14 @@ footer .nama{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:v
   <div class="glow" id="glow"></div>
   <div class="wrap profil">
     <div>
-      <p class="kota">Tangerang Selatan, Indonesia</p>
+      <p class="kota"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Tangerang Selatan, Indonesia</p>
       <h1>Halo, saya <span class="aksen">Agus Kurniawan</span></h1>
       <p class="peran">Front End Developer dan IT Support yang senang membangun halaman web yang interaktif dan menghadirkan solusi teknis yang solutif.</p>
       <div class="tautan">
-        <a class="utama" href="#proyek">Lihat proyek</a>
-        <a href="https://github.com/aguse22e">GitHub</a>
-        <a href="https://www.linkedin.com/in/agus-kurniawan-948646149">LinkedIn</a>
-        <a href="tel:+6281319155058">Telepon 081319155058</a>
+        <a class="utama" href="#proyek"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Lihat proyek</a>
+        <a href="https://github.com/aguse22e"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/agus-kurniawan-948646149"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg>LinkedIn</a>
+        <a href="tel:+6281319155058"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Telepon 081319155058</a>
       </div>
       <p class="gulir">Gulir untuk melihat karya dan perjalanan belajar saya</p>
     </div>
@@ -247,21 +270,21 @@ footer .nama{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:v
 </header>
 <main class="wrap">
   <section aria-labelledby="keahlian" class="muncul">
-    <h2 id="keahlian">Keahlian</h2>
+    <h2 id="keahlian"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>Keahlian</h2>
     <p class="sub">Teknologi dan pekerjaan teknis yang saya gunakan dan pelajari dalam keseharian.</p>
     <ul class="keahlian">
-      <li>PHP</li>
-      <li>MySQL</li>
-      <li>JavaScript</li>
-      <li>HTML dan CSS</li>
-      <li>Laravel</li>
-      <li>Pengaturan jaringan</li>
-      <li>Perbaikan perangkat keras</li>
-      <li>Perbaikan perangkat lunak</li>
+      <li><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg>PHP</li>
+      <li><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>MySQL</li>
+      <li><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg>JavaScript</li>
+      <li><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>HTML dan CSS</li>
+      <li><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg>Laravel</li>
+      <li><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5 6 16.5M12 7.5l6 9M7.5 19h9"/></svg>Pengaturan jaringan</li>
+      <li><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.8l-3 3 1 2.5 2.5 1a4 4 0 0 1-5.4 4.6L7 22l-2-2 8.2-8.2a4 4 0 0 1 1.3-5.3z"/></svg>Perbaikan perangkat keras</li>
+      <li><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.8l-3 3 1 2.5 2.5 1a4 4 0 0 1-5.4 4.6L7 22l-2-2 8.2-8.2a4 4 0 0 1 1.3-5.3z"/></svg>Perbaikan perangkat lunak</li>
     </ul>
   </section>
   <section aria-labelledby="proyek" class="muncul">
-    <h2 id="proyek">Proyek publik</h2>
+    <h2 id="proyek"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Proyek publik</h2>
     <p class="sub">Beberapa karya terbuka yang bisa dilihat dan dipelajari siapa saja. Pilih saringannya untuk menjelajah.</p>
     <div class="saring" role="group" aria-label="Saring proyek">
       <button type="button" class="aktif" data-saring="semua">Semua</button>
@@ -271,28 +294,28 @@ footer .nama{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:v
     </div>
     <div class="proyek">
       <article class="kartu" data-jenis="web data">
-        <span class="jenis">Web dan data</span>
+        <span class="jenis"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>Web dan data</span>
         <h3>Pay with Any Token</h3>
         <p>Demo pembayaran Solana Pay dengan nilai rupiah dan penyelesaian USDC melalui Jupiter memakai data langsung CoinGecko.</p>
         <div class="aksi">
-          <a href="https://aguse22e.github.io/Pay_with_any_token/">Buka demo</a>
-          <a href="https://github.com/aguse22e/Pay_with_any_token">Lihat kode</a>
+          <a href="https://aguse22e.github.io/Pay_with_any_token/"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Buka demo</a>
+          <a href="https://github.com/aguse22e/Pay_with_any_token"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg>Lihat kode</a>
         </div>
       </article>
       <article class="kartu" data-jenis="web data">
-        <span class="jenis">Visual data</span>
+        <span class="jenis"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Visual data</span>
         <h3>CMC Market Pulse</h3>
         <p>Visualisasi data pasar kripto yang dibangun untuk ajang DoraHacks Build with CMC.</p>
         <div class="aksi">
-          <a href="https://aguse22e.github.io/cmc-market-pulse/">Buka demo</a>
+          <a href="https://aguse22e.github.io/cmc-market-pulse/"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Buka demo</a>
         </div>
       </article>
       <article class="kartu" data-jenis="web akuntansi">
-        <span class="jenis">Aplikasi web</span>
+        <span class="jenis"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h14v3"/><path d="M3 7v11a2 2 0 0 0 2 2h16a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-3z"/><circle cx="16.5" cy="15" r="1"/></svg>Aplikasi web</span>
         <h3>Agusto Acc</h3>
         <p>Aplikasi akuntansi berbasis Laravel dengan autentikasi dan otorisasi peran pengguna.</p>
         <div class="aksi">
-          <a href="https://github.com/aguse22e/Agusto_acc">Lihat kode</a>
+          <a href="https://github.com/aguse22e/Agusto_acc"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg>Lihat kode</a>
         </div>
       </article>
     </div>
@@ -300,17 +323,17 @@ footer .nama{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:v
   <section aria-labelledby="tentang" class="muncul">
     <div class="tentang">
       <div>
-        <h2 id="tentang">Tentang saya</h2>
+        <h2 id="tentang"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>Tentang saya</h2>
         <p class="sub">Saya tinggal di Tangerang Selatan dan berasal dari Sumatra. Pengalaman saya membentang dari dukungan teknis lapangan, instalasi perangkat BTS, sampai pengembangan web. Saat ini saya juga belajar mandiri menuju sertifikasi data center dan senang menjelajahi tempat baru bersama keluarga.</p>
         <p class="sub">Halaman ini adalah ruang pribadi untuk berbagi profil, karya terbuka, dan perjalanan belajar saya.</p>
       </div>
       <aside class="fakta">
         <h3>Ringkas</h3>
         <ul>
-          <li>Domisili Tangerang Selatan</li>
-          <li>Fokus web dan dukungan teknis</li>
-          <li>Belajar data center secara mandiri</li>
-          <li>Terbuka untuk berkenalan dan bertukar ilmu</li>
+          <li><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>Domisili Tangerang Selatan</li>
+          <li><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>Fokus web dan dukungan teknis</li>
+          <li><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>Belajar data center secara mandiri</li>
+          <li><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>Terbuka untuk berkenalan dan bertukar ilmu</li>
         </ul>
       </aside>
     </div>
