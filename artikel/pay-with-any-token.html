@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price in Rupiah, Get Paid in Any Token: Building a Solana Checkout with CoinGecko Data</title>
+<meta name="description" content="How Pay with Any Token lets Indonesian merchants price in rupiah, customers pay with SOL, USDT, USDC, or BONK, and merchants settle in USDC using live CoinGecko data.">
+<meta property="og:title" content="Price in Rupiah, Get Paid in Any Token">
+<meta property="og:description" content="Building a Solana checkout with CoinGecko data for the Long Tail hackathon.">
+<meta property="og:type" content="article">
+<style>
+:root{--ink:#12211c;--pine:#0e4d3f;--mint:#cfe8dc;--paper:#f7f3ea;--cream:#fffdf7;--coral:#e4572e;--gold:#e9b44c;--muted:#46554f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Verdana,sans-serif;line-height:1.75}
+a{color:var(--pine);text-underline-offset:3px;overflow-wrap:anywhere}
+header{color:#fdfaf2;padding:72px 24px 56px;background:radial-gradient(circle at 86% 8%,#e9b44c59 0 110px,transparent 111px),linear-gradient(140deg,#0e4d3f,#07271f)}
+.wrap{max-width:760px;margin:0 auto}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;font-weight:700;color:var(--gold)}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:.4em 0}
+.byline{color:var(--mint)}
+main{padding:48px 24px 72px}
+article{background:var(--cream);border-radius:24px;padding:clamp(24px,5vw,48px);box-shadow:0 24px 60px #12211c1f}
+h2{font-family:Georgia,"Times New Roman",serif;color:var(--pine);margin-top:1.6em}
+p{margin:1em 0}
+.try{background:linear-gradient(135deg,var(--mint),#fff3d6);border-radius:16px;padding:20px 24px}
+footer{padding:0 24px 48px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">Long Tail Hackathon · Superteam Earn × CoinGecko</p>
+<h1>Price in Rupiah, Get Paid in Any Token: Building a Solana Checkout with CoinGecko Data</h1>
+<p class="byline">By Agus Kurniawan · 20 December 2026</p>
+</div></header>
+<main><div class="wrap"><article>
+<p>Indonesian merchants think in rupiah. Crypto customers hold whatever token they happen to hold. For the Long Tail hackathon by Superteam Earn and CoinGecko, I built Pay with Any Token to bridge that gap: a Solana Pay checkout where the merchant prices in rupiah, the customer pays with SOL, USDT, USDC, or BONK, and the merchant settles in USDC.</p>
+
+<h2>The problem I kept seeing</h2>
+<p>A small merchant does not want to learn four token prices before taking a payment, and a customer should not have to swap tokens first just to buy something small. The checkout has to do the conversion honestly, in the open, and refuse to proceed when the numbers are stale or unclear.</p>
+
+<h2>How it works</h2>
+<p>The merchant enters a product name, an amount in IDR, and their Solana wallet address, or shares a pre-filled payment link. The customer picks a payment token and sees the exact token amount computed from live CoinGecko prices, the USDC the merchant will receive, the minimum received at 0.5% slippage, the price impact, and a plain-language liquidity verdict: deep, OK, or thin.</p>
+<p>USDC pays by direct transfer. Other tokens pay through a Jupiter swap whose USDC output goes straight to the merchant's USDC account. That account is checked on-chain first. If the merchant does not have one yet, it is created inside the same transaction, and the review screen shows the one-time rent the payer covers, so a first-time merchant can still be paid.</p>
+<p>Quotes refresh every 60 seconds, and payment is disabled on a stale quote. Payment starts with a slide-to-pay control, so a stray tap cannot open the review screen. If an API fails, the app shows a clear error and no prices. It never displays fake or placeholder rates.</p>
+
+<h2>Where CoinGecko data does the work</h2>
+<p>Live IDR and USD prices for all four payment tokens drive every quote, keyless, so the public demo runs without a key. With an Analyst key in local config, the on-chain pool panel shows the deepest Solana pool for the selected token, including DEX price, USD reserve, and 24h volume, via CoinGecko onchain endpoints. Data by CoinGecko attribution appears wherever prices are shown. The API key itself never goes into the public repo or demo.</p>
+
+<h2>Proof, not promises</h2>
+<p>This was tested with a real mainnet payment on 15 December 2026. The merchant received exactly 0.002711 USDC on-chain, and the merchant's USDC account was created inside that same transaction. The transaction is public on Solscan: <a href="https://solscan.io/tx/fL8uzcF7f5TViNEM6ujQFGsgJNmMAZFFz1gFPVc2ie6vzVgwmz9dJhxPDvEPrEcXhJKkabhLXra3bzm2rAKL9G5">solscan.io/tx/fL8uzcF7…L9G5</a></p>
+<p>A clearly labelled demo mode also walks the whole flow without a wallet and never sends a real transaction. A payment is only ever shown as done after an on-chain confirmation.</p>
+
+<h2>What I learned building it</h2>
+<p>The hardest parts were not the prices. They were the failure states: a merchant with no USDC account yet, a stale quote, a wallet deep link that opens the wrong place on a phone, and a payer who is accidentally the merchant. Each of those needed a clear gate with a plain-language reason, not a silent failure.</p>
+<p>The stack is deliberately small: vanilla HTML, CSS, and JavaScript with no build step, the CoinGecko API, the Jupiter lite API, and Solana web3. A checkout a small merchant can open from a link should stay light.</p>
+
+<h2>Try it</h2>
+<div class="try">
+<p>Live demo: <a href="https://aguse22e.github.io/Pay_with_any_token/">aguse22e.github.io/Pay_with_any_token</a><br>
+Source code: <a href="https://github.com/aguse22e/Pay_with_any_token">github.com/aguse22e/Pay_with_any_token</a><br>
+Demo video: <a href="https://youtu.be/PCrf5SeqIDI">youtu.be/PCrf5SeqIDI</a></p>
+</div>
+<p>Price in rupiah, pay with any token, settle in USDC. That is the whole idea, and CoinGecko data is what makes the quote trustworthy enough to act on.</p>
+</article></div></main>
+<footer><p><a href="/">Agus Kurniawan</a> · Tangerang Selatan, Indonesia</p></footer>
+</body>
+</html>
