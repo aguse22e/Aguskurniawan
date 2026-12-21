@@ -1,0 +1,10 @@
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/helpdesk_triage.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/data/knowledge.json
+  Access-Control-Allow-Origin: *
+/.well-known/*
+  Access-Control-Allow-Origin: *

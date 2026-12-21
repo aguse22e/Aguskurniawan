@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Agentic Helpdesk — Agus Kurniawan</title>
+<meta name="description" content="A public open agentic website: a browser-run multi-agent IT support triage network published as JSON, with a local grounded runtime and optional bring-your-own-key.">
+<link rel="stylesheet" href="styles.css">
+<link rel="alternate" type="application/json" href="agent-manifest.json" title="Agent network manifest">
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">Open Agentic Web · MVP profile 0.3 · Open source (MIT)</p>
+  <h1>Open Agentic Helpdesk</h1>
+  <p class="lede">A multi-agent IT support network that runs entirely in your browser.
+  The front agent reads your symptom, delegates to a specialist agent, and answers
+  from a published knowledge base. No account, no server, no key required.</p>
+  <p class="byline">Built by Agus Kurniawan — Front-End Developer &amp; IT Support, Tangerang Selatan, Indonesia.</p>
+  <nav class="artifacts" aria-label="Published agent artifacts">
+    <a href="agent-manifest.json">agent-manifest.json</a>
+    <a href="helpdesk_triage.network.json">helpdesk_triage.network.json</a>
+    <a href="links.json">links.json</a>
+    <a href="data/knowledge.json">data/knowledge.json</a>
+    <a href="runtime/runtime.js">runtime/runtime.js</a>
+  </nav>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="network-heading">
+    <h2 id="network-heading">Agent network</h2>
+    <p id="network-status">Loading published network definition…</p>
+    <ul id="agent-list" class="agents"></ul>
+  </section>
+
+  <section class="card chat-card" aria-labelledby="chat-heading">
+    <h2 id="chat-heading">Ask the helpdesk agents</h2>
+    <div class="chips" role="group" aria-label="Example problems">
+      <button type="button" data-prompt="Wi-Fi is connected but there is no internet">Wi-Fi, no internet</button>
+      <button type="button" data-prompt="The office printer will not print">Printer will not print</button>
+      <button type="button" data-prompt="My laptop is very slow and keeps freezing">Slow, freezing laptop</button>
+      <button type="button" data-prompt="I forgot my password and my account is locked">Forgotten password</button>
+      <button type="button" data-prompt="I received a suspicious message with a prize link">Suspicious message</button>
+    </div>
+    <div id="chat-log" class="chat-log" aria-live="polite"></div>
+    <form id="chat-form">
+      <label class="sr-only" for="chat-input">Describe your IT problem</label>
+      <input id="chat-input" type="text" autocomplete="off"
+             placeholder="Describe the problem, e.g. printer tidak bisa print">
+      <button type="submit">Ask agents</button>
+    </form>
+    <div class="row">
+      <button type="button" id="ticket-button" disabled>Draft ticket summary (site action)</button>
+      <span id="mode-label" class="mode">Mode: local grounded runtime (no key)</span>
+    </div>
+    <pre id="ticket-output" class="ticket" hidden></pre>
+  </section>
+
+  <section class="card" aria-labelledby="byok-heading">
+    <h2 id="byok-heading">Optional: bring your own LLM key</h2>
+    <p>By default the network runs locally from the published knowledge base.
+    If you prefer a model, point it at any OpenAI-compatible router. Your key
+    stays in this page's memory only, is sent only to your router, and is never
+    stored, logged, or shared with peer sites. Reloading the page erases it.</p>
+    <form id="byok-form">
+      <label>Router base URL <input id="byok-url" type="url" placeholder="https://your-router.example/v1"></label>
+      <label>Model <input id="byok-model" type="text" placeholder="model-name"></label>
+      <label>API key <input id="byok-key" type="password" autocomplete="off" placeholder="kept in memory only"></label>
+      <div class="row">
+        <button type="submit">Use my router</button>
+        <button type="button" id="byok-clear">Clear key and use local mode</button>
+      </div>
+    </form>
+    <p id="byok-status" class="status"></p>
+  </section>
+
+  <section class="card" aria-labelledby="peer-heading">
+    <h2 id="peer-heading">Call another agentic website</h2>
+    <p>Enter a peer network URL in the form <code>https://peer.example/agents/network_name</code>.
+    This page will ask for your consent, then fetch the peer's public
+    <code>agent-manifest.json</code>, require an exact network-name match, and validate
+    its published definition before anything runs. Your key, if any, is never sent to the peer.
+    Other agentic websites can call this site the same way, using this page's folder URL
+    plus <code>/helpdesk_triage</code>.</p>
+    <form id="peer-form">
+      <label>Peer network URL <input id="peer-url" type="url" placeholder="https://peer.example/agents/network_name"></label>
+      <button type="submit">Review and load peer</button>
+    </form>
+    <pre id="peer-output" class="ticket" hidden></pre>
+  </section>
+</main>
+
+<footer>
+  <p>Everything on this page is public and inspectable: the manifest, the network
+  definition, the knowledge base, and the runtime. Agents never ask for passwords
+  or verification codes. Open source under the MIT license.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
